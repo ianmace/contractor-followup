@@ -14,6 +14,9 @@ create table if not exists public.customers (
 
 create index if not exists customers_user_id_idx on public.customers (user_id);
 
+-- Let signed-in users reach the table (Row Level Security below still limits them to their own rows).
+grant select, insert, update, delete on public.customers to authenticated;
+
 -- Row Level Security: each contractor can only ever see and change their own customers.
 alter table public.customers enable row level security;
 

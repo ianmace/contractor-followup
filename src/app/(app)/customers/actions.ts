@@ -32,7 +32,10 @@ export async function createCustomer(
     .insert(customer)
     .select("id")
     .single();
-  if (error) return { error: "We couldn't save this customer. Please try again." };
+  if (error) {
+    console.error("createCustomer failed", error);
+    return { error: `We couldn't save this customer. (${error.code}: ${error.message})` };
+  }
   redirect(`/customers/${data.id}?saved=1`);
 }
 
@@ -46,7 +49,10 @@ export async function updateCustomer(
 
   const supabase = await createClient();
   const { error } = await supabase.from("customers").update(customer).eq("id", id);
-  if (error) return { error: "We couldn't save your changes. Please try again." };
+  if (error) {
+    console.error("updateCustomer failed", error);
+    return { error: `We couldn't save your changes. (${error.code}: ${error.message})` };
+  }
   redirect(`/customers/${id}?saved=1`);
 }
 
