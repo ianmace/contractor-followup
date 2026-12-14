@@ -4,7 +4,9 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { ESTIMATE_ROW_SELECT, EstimateList, type EstimateRow } from "@/components/estimate-list";
 import { buttonClass } from "@/components/ui";
-import { formatMoney } from "@/lib/estimates";
+import { formatMoney, isoTimestampDaysAgo } from "@/lib/estimates";
+import { SendNowButton } from "@/components/send-now-button";
+import { sendFollowUpsNow } from "./actions";
 
 export const metadata = { title: "Dashboard · ContractorFollowUp" };
 
@@ -28,7 +30,8 @@ async function Dashboard() {
   const businessName =
     (claims.user_metadata?.business_name as string | undefined) ?? "there";
 
-  const [{ data: totals }, { data: waitingData }, { count: customerCount }] =
+  const weekAgo = isoTimestampDaysAgo(7);
+  const [{ data: totals }, { data: waitingData }, { count: customerCount }, { count: followUpCount }] =
     await Promise.all([
       supabase.from("estimates").select("amount, status"),
       supabase
@@ -38,6 +41,10 @@ async function Dashboard() {
         .order("sent_on", { ascending: true })
         .limit(10),
       supabase.from("customers").select("id", { count: "exact", head: true }),
+      supabase
+        .from("follow_up_emails")
+        .select("id", { count: "exact", head: true })
+        .gte("sent_at", weekAgo),
     ]);
 
   const rows = totals ?? [];
@@ -59,7 +66,16 @@ async function Dashboard() {
         <Stat label="Waiting on reply" value={String(waitingCount)} href="/estimates?status=sent" />
         <Stat label="Value waiting" value={formatMoney(sum("sent"))} href="/estimates?status=sent" />
         <Stat label="Total won" value={formatMoney(sum("won"))} href="/estimates?status=won" />
-        <Stat label="Customers" value={String(customerCount ?? 0)} href="/customers" />
+        <Stat label="Follow-ups sent this week" value={String(followUpCount ?? 0)} href="/estimates?status=sent" />
+      </div>
+
+      <div className="flex flex-wrap items-start justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+        <p className="text-sm text-slate-600">
+          Follow-up emails go out automatically every morning around 9 AM
+          Central. You have {customerCount ?? 0} customer
+          {customerCount === 1 ? "" : "s"}.
+        </p>
+        <SendNowButton action={sendFollowUpsNow} />
       </div>
 
       <section>

@@ -47,3 +47,7 @@ export function formatDate(isoDate: string) {
     timeZone: "UTC",
   }).format(new Date(`${isoDate}T00:00:00Z`));
 }
+
+export function isoTimestampDaysAgo(days: number) {
+  return new Date(Date.now() - days * 86_400_000).toISOString();
+}

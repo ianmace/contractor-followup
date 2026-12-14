@@ -7,6 +7,7 @@ const LINKS = [
   { href: "/dashboard", label: "Dashboard" },
   { href: "/estimates", label: "Estimates" },
   { href: "/customers", label: "Customers" },
+  { href: "/settings", label: "Settings" },
 ];
 
 export function AppNav() {
@@ -15,7 +16,7 @@ export function AppNav() {
 
 export function AppNavLinks({ pathname }: { pathname: string }) {
   return (
-    <nav className="flex gap-1">
+    <nav className="-mx-1 flex gap-1 overflow-x-auto">
       {LINKS.map((link) => {
         const active = pathname.startsWith(link.href);
         return (
