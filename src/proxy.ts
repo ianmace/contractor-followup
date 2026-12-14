@@ -2,7 +2,7 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
 // Pages that need a signed-in user.
-const PROTECTED_PATHS = ["/dashboard"];
+const PROTECTED_PATHS = ["/dashboard", "/customers"];
 // Pages a signed-in user doesn't need to see.
 const SIGNED_OUT_ONLY_PATHS = ["/login", "/signup"];
 
