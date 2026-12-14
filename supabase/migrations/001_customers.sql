@@ -1,3 +1,4 @@
+-- Safe to run more than once.
 -- Customers: one row per customer, owned by the contractor who added it.
 create table if not exists public.customers (
   id uuid primary key default gen_random_uuid(),
@@ -16,19 +17,23 @@ create index if not exists customers_user_id_idx on public.customers (user_id);
 -- Row Level Security: each contractor can only ever see and change their own customers.
 alter table public.customers enable row level security;
 
+drop policy if exists "Contractors can view their own customers" on public.customers;
 create policy "Contractors can view their own customers"
   on public.customers for select to authenticated
   using ((select auth.uid()) = user_id);
 
+drop policy if exists "Contractors can add their own customers" on public.customers;
 create policy "Contractors can add their own customers"
   on public.customers for insert to authenticated
   with check ((select auth.uid()) = user_id);
 
+drop policy if exists "Contractors can update their own customers" on public.customers;
 create policy "Contractors can update their own customers"
   on public.customers for update to authenticated
   using ((select auth.uid()) = user_id)
   with check ((select auth.uid()) = user_id);
 
+drop policy if exists "Contractors can delete their own customers" on public.customers;
 create policy "Contractors can delete their own customers"
   on public.customers for delete to authenticated
   using ((select auth.uid()) = user_id);
@@ -45,6 +50,7 @@ begin
 end;
 $$;
 
+drop trigger if exists customers_set_updated_at on public.customers;
 create trigger customers_set_updated_at
   before update on public.customers
   for each row execute function public.set_updated_at();
