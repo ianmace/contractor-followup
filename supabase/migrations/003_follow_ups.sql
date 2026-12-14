@@ -11,6 +11,7 @@ create table if not exists public.contractor_settings (
 );
 
 grant select, insert, update on public.contractor_settings to authenticated;
+grant select, insert, update, delete on public.contractor_settings to service_role;
 alter table public.contractor_settings enable row level security;
 
 drop policy if exists "Contractors can view their own settings" on public.contractor_settings;
@@ -49,6 +50,7 @@ create table if not exists public.follow_up_emails (
 create index if not exists follow_up_emails_user_id_idx on public.follow_up_emails (user_id, sent_at);
 
 grant select on public.follow_up_emails to authenticated;
+grant select, insert, update, delete on public.follow_up_emails to service_role;
 alter table public.follow_up_emails enable row level security;
 
 drop policy if exists "Contractors can view their own follow-up emails" on public.follow_up_emails;

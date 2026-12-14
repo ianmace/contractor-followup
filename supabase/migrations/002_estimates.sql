@@ -20,6 +20,7 @@ create index if not exists estimates_customer_id_idx on public.estimates (custom
 
 -- Let signed-in users reach the table (Row Level Security below still limits them to their own rows).
 grant select, insert, update, delete on public.estimates to authenticated;
+grant select, insert, update, delete on public.estimates to service_role;
 
 alter table public.estimates enable row level security;
 
