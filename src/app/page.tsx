@@ -1,3 +1,6 @@
+import Link from "next/link";
+import { buttonClass } from "@/components/ui";
+
 export default function Home() {
   return (
     <main className="flex flex-1 items-center justify-center bg-slate-50 px-6 py-16">
@@ -12,9 +15,17 @@ export default function Home() {
           Keep track of every estimate and automatically follow up with
           customers who haven&apos;t replied.
         </p>
-        <p className="mt-8 inline-block rounded-full bg-slate-200 px-4 py-1.5 text-sm font-medium text-slate-700">
-          Coming soon
-        </p>
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center">
+          <Link href="/signup" className={`${buttonClass} sm:w-auto`}>
+            Create an account
+          </Link>
+          <Link
+            href="/login"
+            className="inline-flex w-full items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-base font-semibold text-slate-900 hover:bg-slate-100 sm:w-auto"
+          >
+            Sign in
+          </Link>
+        </div>
       </div>
     </main>
   );
