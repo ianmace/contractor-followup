@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState } from "react";
 import type { CustomerFormState } from "@/app/(app)/customers/actions";
 import { Alert, buttonClass } from "@/components/ui";
 
@@ -81,36 +81,6 @@ export function CustomerForm({
       </label>
       <button className={`${buttonClass} sm:w-auto`} disabled={pending}>
         {pending ? "Saving…" : submitLabel}
-      </button>
-    </form>
-  );
-}
-
-export function DeleteCustomerButton({ action }: { action: () => Promise<void> }) {
-  const [confirming, setConfirming] = useState(false);
-  if (!confirming) {
-    return (
-      <button
-        type="button"
-        onClick={() => setConfirming(true)}
-        className="rounded-lg px-3 py-2 text-sm font-medium text-red-700 hover:bg-red-50"
-      >
-        Delete customer
-      </button>
-    );
-  }
-  return (
-    <form action={action} className="flex flex-wrap items-center gap-2">
-      <span className="text-sm text-slate-700">Delete this customer for good?</span>
-      <button className="rounded-lg bg-red-600 px-3 py-2 text-sm font-semibold text-white hover:bg-red-700">
-        Yes, delete
-      </button>
-      <button
-        type="button"
-        onClick={() => setConfirming(false)}
-        className="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100"
-      >
-        Cancel
       </button>
     </form>
   );
